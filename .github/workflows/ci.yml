@@ -55,8 +55,10 @@ jobs:
       packages: write
 
     strategy:
+      fail-fast: false  
       matrix:
         service: [api, frontend]
+    
 
     steps:
       - uses: actions/checkout@v5
