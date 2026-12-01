@@ -3,9 +3,14 @@ import os
 import psycopg
 from flask import Flask, jsonify, request
 from psycopg.rows import dict_row
+from prometheus_flask_exporter import PrometheusMetrics
 
 app = Flask(__name__)
-
+metrics = PrometheusMetrics(
+    app,
+    group_by="url_rule",
+    excluded_paths=["^/health$", "^/ready$"],
+)
 
 def get_conn():
     """Open a connection to PostgreSQL using settings from environment variables."""

@@ -47,3 +47,10 @@ def test_toggle_task(client):
 
 def test_toggle_missing_task_returns_404(client):
     assert client.patch("/api/tasks/9999").status_code == 404
+
+
+def test_metrics_endpoint(client):
+    client.get("/api/tasks")
+    res = client.get("/metrics")
+    assert res.status_code == 200
+    assert b"flask_http_request_total" in res.data    
